@@ -26,7 +26,7 @@ func goldenDir(t testing.TB) string {
 	if d := os.Getenv("GOLDEN_DIR"); d != "" {
 		cands = append(cands, d)
 	}
-	cands = append(cands, "../testdata/golden", "../../../../testdata/golden")
+	cands = append(cands, "../testdata/golden", "../../testdata/golden", "../../../../testdata/golden")
 	for _, d := range cands {
 		if st, err := os.Stat(filepath.Join(d, "MANIFEST.md")); err == nil && !st.IsDir() {
 			abs, _ := filepath.Abs(d)
